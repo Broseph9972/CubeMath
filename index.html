@@ -69,6 +69,32 @@
         final division by 2 is for matching permutation parity.</p>
     </section>
 
+    <section class="description" aria-labelledby="count-build-heading">
+      <h2 id="count-build-heading">Build the number step by step</h2>
+      <p>Use the controls to add the corner and edge arrangements, then apply the parity rule.</p>
+
+      <div class="solver-demo count-demo" id="count-demo">
+        <p class="demo-step-count" id="count-demo-step" aria-live="polite">Step 1 of 3</p>
+        <div class="demo-stage-content">
+          <h3 id="count-demo-title" aria-live="polite">Count the corners</h3>
+          <p id="count-demo-description">Arrange the 8 corners and choose their valid orientations.</p>
+          <p class="count-demo-formula">Formula: <code id="count-demo-formula">8! × 3⁷</code></p>
+          <p><span id="count-demo-result-label">Corner arrangements:</span>
+            <strong id="count-demo-total" aria-live="polite">88,179,840</strong></p>
+        </div>
+
+        <div class="demo-controls">
+          <button type="button" id="count-demo-previous" disabled>Previous</button>
+          <div class="demo-stage-buttons" role="group" aria-label="Choose a counting step">
+            <button type="button" data-count-stage="0" aria-pressed="true">Corners</button>
+            <button type="button" data-count-stage="1" aria-pressed="false">Add edges</button>
+            <button type="button" data-count-stage="2" aria-pressed="false">Apply parity</button>
+          </div>
+          <button type="button" id="count-demo-next">Next: Add edges</button>
+        </div>
+      </div>
+    </section>
+
     <section class="description" aria-labelledby="scale-heading">
       <h2 id="scale-heading">How long would it take to try them all?</h2>
       <p>Choose how many configurations you could check each second. The estimate assumes you never repeat a
@@ -93,6 +119,57 @@
       <h2 id="solver-heading">Part 2: How does a computer solve a scramble?</h2>
       <p>Instead of checking every possible cube, Kociemba’s two-phase method searches for a route through a useful
         halfway state. The cube is not solved at that point, but it has fewer kinds of disorder left.</p>
+
+      <div class="solver-demo" id="solver-demo">
+        <p class="demo-step-count" id="demo-step-count" aria-live="polite">Step 1 of 3</p>
+        <div class="demo-stage-content">
+          <h3 id="demo-title" aria-live="polite">Start: a scrambled cube</h3>
+          <p id="demo-description">The orientations and positions are mixed up. The solver has not reached either
+            checkpoint yet.</p>
+          <div class="cube-player-frame" id="cube-player-frame">
+            <twisty-player
+              id="phase-cube"
+              puzzle="3x3x3"
+              experimental-setup-alg="U R2 D' B2 U2 L2 F2 D R2 U' B L2 D' F' U2 R B' D2 L' F U' R'"
+              alg="R U F' L D2 B R' U2 F D L2 B' U R2 D' F2 L2 U2 B2 D R2 U'"
+              hint-facelets="none"
+              background="none"
+            ></twisty-player>
+          </div>
+          <p class="cube-player-caption" id="cube-player-caption">Drag the cube to rotate it. Press Play in the
+            player controls to watch the computer’s two phases.</p>
+
+          <ul class="demo-status-grid" aria-label="Cube properties at this step">
+            <li>
+              <span>Corner orientation</span>
+              <strong class="status-pill" id="corner-status" data-status="pending">Mixed</strong>
+            </li>
+            <li>
+              <span>Edge orientation</span>
+              <strong class="status-pill" id="edge-status" data-status="pending">Mixed</strong>
+            </li>
+            <li>
+              <span>Middle-slice edges</span>
+              <strong class="status-pill" id="slice-status" data-status="pending">Scattered</strong>
+            </li>
+            <li>
+              <span>Piece positions</span>
+              <strong class="status-pill" id="position-status" data-status="pending">Scrambled</strong>
+            </li>
+          </ul>
+        </div>
+
+        <div class="demo-controls">
+          <button type="button" id="demo-previous" disabled>Previous</button>
+          <div class="demo-stage-buttons" role="group" aria-label="Choose a solver stage">
+            <button type="button" data-demo-stage="0" aria-pressed="true">Scramble</button>
+            <button type="button" data-demo-stage="1" aria-pressed="false">Phase 1</button>
+            <button type="button" data-demo-stage="2" aria-pressed="false">Solved</button>
+          </div>
+          <button type="button" id="demo-next">Next: Phase 1</button>
+        </div>
+        <p class="demo-note">This is a conceptual view of what each phase accomplishes, not a live cube solver.</p>
+      </div>
 
       <h3>Phase 1: Get the pieces oriented</h3>
       <p>The computer searches for moves that orient every corner and edge, and put the four middle-slice edges into
@@ -119,9 +196,12 @@
   <footer>
     <p>Further reading: <a href="https://trivcentral.com/rubiks-cube-quintillion-combinations/">Why Rubik’s Cube Has 43
         Quintillion Combinations Possible</a> at Triv Central. The count above presents the orientation and permutation
-      constraints separately.</p>
+      constraints separately. 3D puzzle display by <a href="https://github.com/cubing/cubing.js">cubing.js</a>
+      (<a href="https://github.com/cubing/cubing.js/blob/main/LICENSE-MPL.md">MPL-2.0</a>).</p>
   </footer>
 
+  <script id="cubing-twisty-module" src="https://cdn.cubing.net/v0/js/cubing/twisty" type="module"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
   <script src="script.js"></script>
 </body>
 

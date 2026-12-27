@@ -911,3 +911,156 @@ footer a:hover {
     background: var(--code-bg);
     border-left: 4px solid var(--primary-color);
 }
+
+.solver-demo {
+    margin: 2rem 0;
+    padding: 1.25rem;
+    background: var(--dark-bg);
+    border: 1px solid var(--border-color);
+}
+
+.demo-step-count {
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.demo-stage-content h3 {
+    margin-bottom: 0.75rem;
+    color: var(--text-light);
+}
+
+.demo-status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.65rem;
+    margin: 1rem 0 1.25rem;
+    list-style: none;
+}
+
+.demo-status-grid li {
+    display: flex;
+    min-height: 88px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.7rem;
+    padding: 0.8rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+}
+
+.status-pill {
+    padding: 0.15rem 0.4rem;
+    font-size: 0.8rem;
+}
+
+.status-pill[data-status="pending"] {
+    color: var(--text-light);
+    background: #30363d;
+}
+
+.status-pill[data-status="progress"] {
+    color: #ffd866;
+    background: #3d310e;
+}
+
+.status-pill[data-status="complete"] {
+    color: #7ee787;
+    background: #12301f;
+}
+
+.demo-controls,
+.demo-stage-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.demo-controls {
+    justify-content: space-between;
+}
+
+.solver-demo button {
+    padding: 0.55rem 0.75rem;
+    color: var(--text-light);
+    background: var(--code-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font: inherit;
+    cursor: pointer;
+}
+
+.solver-demo button:hover:not(:disabled) {
+    border-color: var(--primary-color);
+}
+
+.solver-demo button[aria-pressed="true"] {
+    color: var(--dark-bg);
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.solver-demo button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.demo-note {
+    margin: 1rem 0 0;
+    color: var(--text-dark);
+    font-size: 0.85rem;
+}
+
+#count-demo-total {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--primary-color);
+    font-size: clamp(1.1rem, 3.5vw, 1.65rem);
+    overflow-wrap: anywhere;
+}
+
+.count-demo-formula {
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 600px) {
+    .demo-controls {
+        align-items: stretch;
+    }
+
+    .demo-stage-buttons {
+        order: -1;
+        flex-basis: 100%;
+    }
+}
+
+.cube-player-frame {
+    margin: 1.25rem 0 0.75rem;
+    overflow: hidden;
+    background: var(--dark-bg);
+    border: 1px solid var(--border-color);
+}
+
+#phase-cube {
+    display: block;
+    width: 100%;
+    height: min(68vw, 390px);
+    min-height: 280px;
+    background: var(--dark-bg);
+}
+
+.cube-player-caption {
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+    #phase-cube {
+        height: 320px;
+    }
+}
