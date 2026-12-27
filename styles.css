@@ -1040,27 +1040,28 @@ footer a:hover {
 }
 
 .cube-player-frame {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     margin: 1.25rem 0 0.75rem;
     overflow: hidden;
     background: var(--dark-bg);
     border: 1px solid var(--border-color);
+    contain: layout paint;
 }
 
 #phase-cube {
     display: block;
     width: 100%;
-    height: min(68vw, 390px);
-    min-height: 280px;
+    max-width: 100%;
+    min-width: 0;
+    height: 280px;
+    overflow: hidden;
     background: var(--dark-bg);
 }
 
 .cube-player-caption {
     color: var(--secondary-color);
     font-size: 0.9rem;
-}
-
-@media (max-width: 600px) {
-    #phase-cube {
-        height: 320px;
-    }
 }
