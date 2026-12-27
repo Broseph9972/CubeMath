@@ -104,7 +104,7 @@ const phaseCube = document.querySelector("#phase-cube");
 const cubePlayerCaption = document.querySelector("#cube-player-caption");
 const cubeModuleScript = document.querySelector("#cubing-twisty-module");
 customElements.whenDefined("twisty-player").then(() => {
-  phaseCube.tempoScale = 2;
+  phaseCube.tempoScale = 6;
 });
 const demoStageButtons = document.querySelectorAll("[data-demo-stage]");
 const previousDemoButton = document.querySelector("#demo-previous");
