@@ -188,28 +188,10 @@
 <body>
   <header>
     <h1>How many ways can you scramble a Rubik's Cube?</h1>
-    <p>A 3 × 3 × 3 Rubik's Cube has exactly <strong>43,252,003,274,489,856,000</strong> reachable configurations—about
+    <p>A 3 × 3 × 3 Rubik's Cube has exactly <strong id="counter">43,252,003,274,489,856,000</strong> reachable configurations—about
       43 quintillion. Where does that number come from?</p>
     <p>Let’s count the movable pieces, then account for the rules that every legal turn obeys.</p>
   </header>
-  <p id="counter">1</p>
-
-  <script>
-    const target = 43_252_003_274_489_856_000n;
-    const display = document.querySelector("#counter");
-    const format = new Intl.NumberFormat("en-US");
-
-    let count = 1n;
-    const timer = setInterval(() => {
-      count *= 2n;
-      if (count >= target) {
-        count = target;
-        clearInterval(timer);
-      }
-      
-      display.textContent = format.format(count);
-      }, 100);
-  </script>
   <main>
     <section aria-labelledby="pieces-heading">
       <h2 id="pieces-heading">First, count the pieces that move</h2>
@@ -296,6 +278,20 @@
     const rateInput = document.querySelector("#rate");
     const timeResult = document.querySelector("#time-result");
     const numberFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+    const counterTarget = 43_252_003_274_489_856_000n;
+    const counterDisplay = document.querySelector("#counter");
+    let counter = 1n;
+
+    counterDisplay.textContent = numberFormat.format(counter);
+    const counterTimer = setInterval(() => {
+      counter *= 2n;
+      if (counter >= counterTarget) {
+        counter = counterTarget;
+        clearInterval(counterTimer);
+      }
+
+      counterDisplay.textContent = numberFormat.format(counter);
+    }, 50);
 
     function describeTime(seconds) {
       if (seconds >= secondsPerYear) {
