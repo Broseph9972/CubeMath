@@ -13,60 +13,60 @@
 <body>
   <header class="hero">
     <h1>How many ways can you scramble a Rubik's Cube?</h1>
-    <p class="subtitle">A 3 × 3 × 3 Rubik's Cube has exactly <strong id="counter">43,252,003,274,489,856,000</strong> reachable configurations—about
-      43 quintillion. Where does that number come from?</p>
-    <p>Let’s count the movable pieces, then account for the rules that every legal turn obeys.</p>
+    <p class="subtitle">A 3 × 3 × 3 Rubik's Cube has exactly <strong id="counter">43,252,003,274,489,856,000</strong> possible arrangements. That is about
+      43 quintillion. But how do we get that number?</p>
+    <p>We will start by counting the pieces that move, and then remove the arrangements that the rules of the cube will not allow.</p>
   </header>
   <main class="container">
     <section class="description" aria-labelledby="pieces-heading">
       <h2 id="pieces-heading">First, count the pieces that move</h2>
       <ul>
-        <li><strong>8 corners:</strong> each has three colored stickers.</li>
-        <li><strong>12 edges:</strong> each has two colored stickers.</li>
-        <li><strong>6 centers:</strong> they stay in place relative to one another and tell us which color belongs to
-          each face.</li>
+        <li><strong>8 corners:</strong> Each corner has 3 stickers.</li>
+        <li><strong>12 edges:</strong> Each edge has 2 stickers.</li>
+        <li><strong>6 centers:</strong> Each center has 1 sticker. They stay in place relative to each other, so they tell us which colors belong on each face.</li>
       </ul>
-      <p>Because the centers stay put, we count the arrangements of the corners and edges—not rotations of the whole
-        cube.</p>
+      <p>We are counting arrangements of the corners and edges. We do not need to count turning the entire cube, because that does not change how the pieces are scrambled.</p>
     </section>
 
     <section class="description" aria-labelledby="factorial-heading">
       <h2 id="factorial-heading">What does the ! mean?</h2>
-      <p>The exclamation mark in <code>8!</code> means “factorial.” For a whole number, factorial means multiply that
-        number by every positive whole number below it. It counts the ways to arrange distinct pieces: there are 8
-        choices for the first spot, then 7 for the next, then 6, and so on.</p>
-      <p>For a smaller example, <code>3! = 3 × 2 × 1 = 6</code> ways to arrange 3 pieces.</p>
+      <p>You might recognize the exclamation mark from a math problem even if you have never used it here before. In <code>8!</code>, it means <strong>factorial</strong>.</p>
+      <p>A factorial means multiplying a number by every positive whole number below it. It counts arrangements of separate pieces:</p>
+      <p><code>8! = 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1 = 40,320</code></p>
+      <p>For a smaller example: <code>3! = 3 × 2 × 1 = 6</code>. So 3 pieces have 6 possible arrangements.</p>
     </section>
 
     <section class="description" aria-labelledby="count-heading">
       <h2 id="count-heading">Count the corners</h2>
-      <p>The 8 different corner pieces can be placed in <strong>8!</strong> ways:</p>
-      <p><code>8! = 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1 = 40,320</code></p>
-      <p>Each corner can be twisted in 3 ways, but the twists are linked: the total twist must add up to a multiple of
-        3. So after choosing the twists of 7 corners, the last corner’s twist is determined.</p>
-      <p><code>3<sup>7</sup> = 2,187</code> valid corner orientations</p>
+      <p>The 8 corner pieces can be placed in 8! ways:</p>
+      <p><code>8! = 40,320</code></p>
+      <p>Each corner can also be twisted in 3 directions. You might expect that to give us <code>3<sup>8</sup></code> possibilities, but there is a rule. The total twist of all 8 corners must add up to a multiple of 3.</p>
+      <p>Because of that rule, once we choose the twists of 7 corners, the twist of the 8th is already determined.</p>
+      <p><code>3<sup>7</sup> = 2,187</code> valid corner orientations.</p>
+      <p>Now combine the corner positions and orientations:</p>
       <p><strong>Corner arrangements:</strong> <code>8! × 3<sup>7</sup> = 88,179,840</code></p>
+      <p>This rule explains why you cannot finish a cube if you twist just one corner. Its twist would not fit the restrictions of a legal scramble.</p>
     </section>
 
     <section class="description" aria-labelledby="edges-heading">
       <h2 id="edges-heading">Count the edges</h2>
-      <p>The 12 different edge pieces can be placed in <strong>12!</strong> ways:</p>
+      <p>The 12 edge pieces can be placed in 12! ways:</p>
       <p><code>12! = 479,001,600</code></p>
-      <p>Each edge has 2 orientations, but edge flips must balance: an even number of edges must be flipped. Once 11
-        edge orientations are chosen, the last one is determined.</p>
-      <p><code>2<sup>11</sup> = 2,048</code> valid edge orientations</p>
+      <p>Each edge can also be flipped in 2 ways. Again, the choices are linked. An even number of edges must be flipped. Once we choose the orientations of 11 edges, the 12th edge is determined.</p>
+      <p><code>2<sup>11</sup> = 2,048</code> valid edge orientations.</p>
+      <p>Now combine the edge positions and orientations:</p>
       <p><strong>Edge arrangements:</strong> <code>12! × 2<sup>11</sup> = 980,995,276,800</code></p>
     </section>
 
     <section class="description" aria-labelledby="constraint-heading">
       <h2 id="constraint-heading">One more rule: parity</h2>
-      <p>Corner and edge permutations cannot be chosen independently: their permutation parity must match. In other
-        words, a legal move sequence cannot swap just a pair of corners while leaving every edge in place. This matching
-        rule allows only half of the corner-and-edge permutation pairs, so we divide by 2.</p>
-      <p>Putting the counts together:</p>
+      <p><strong>Parity</strong> tells us whether pieces have been rearranged through an even or odd number of swaps.</p>
+      <p>For example, suppose we have the pieces A, B, and C. Swapping A and B is 1 swap, so it has odd parity. Swapping A and B and then swapping them back is 2 swaps, so it has even parity.</p>
+      <p>Corners and edges must have matching parity. A legal turn can never swap only two corners while leaving every edge exactly as it was. The corner and edge positions have to change in compatible ways.</p>
+      <p>That means only half of the possible corner and edge combinations are reachable. So we divide the combined count by 2.</p>
+      <p>Putting everything together:</p>
       <p><strong><code>(8! × 3<sup>7</sup> × 12! × 2<sup>11</sup>) ÷ 2 = 43,252,003,274,489,856,000</code></strong></p>
-      <p>The orientation rules are already included in <code>3<sup>7</sup></code> and <code>2<sup>11</sup></code>; the
-        final division by 2 is for matching permutation parity.</p>
+      <p>The numbers <code>3<sup>7</sup></code> and <code>2<sup>11</sup></code> already take care of the orientation rules. The final division by 2 takes care of matching permutation parity.</p>
     </section>
 
     <section class="description" aria-labelledby="count-build-heading">
@@ -97,8 +97,7 @@
 
     <section class="description" aria-labelledby="scale-heading">
       <h2 id="scale-heading">How long would it take to try them all?</h2>
-      <p>Choose how many configurations you could check each second. The estimate assumes you never repeat a
-        configuration and work continuously.</p>
+      <p>Choose how many configurations you could check each second. This estimate assumes that you never repeat a configuration and that you work continuously.</p>
       <form id="rate-form">
         <label for="rate">Configurations checked per second</label>
         <input id="rate" name="rate" type="number" min="0.000001" step="any" value="1" required>
@@ -110,22 +109,19 @@
 
     <section class="description" aria-labelledby="takeaway-heading">
       <h2 id="takeaway-heading">The big idea</h2>
-      <p>Factorials count the ways to arrange distinct pieces. Piece orientations multiply the count, while the cube’s
-        rules remove arrangements that legal turns can never produce. The result is huge—but it describes only the
-        configurations reachable by turning a normally assembled cube.</p>
+      <p>Factorials count the ways to arrange separate pieces. The orientation rules multiply the count, but the cube's movement rules remove arrangements that legal turns cannot produce.</p>
+      <p>The result is enormous, but it only includes configurations that can be reached by turning a normally assembled cube.</p>
     </section>
 
     <section class="description" aria-labelledby="solver-heading">
       <h2 id="solver-heading">Part 2: How does a computer solve a scramble?</h2>
-      <p>Instead of checking every possible cube, Kociemba’s two-phase method searches for a route through a useful
-        halfway state. The cube is not solved at that point, but it has fewer kinds of disorder left.</p>
+      <p>Instead of checking every possible cube, Kociemba's two-phase method searches for a route through a useful halfway state. The cube is not solved at that point, but it has fewer kinds of disorder left.</p>
 
       <div class="solver-demo" id="solver-demo">
         <p class="demo-step-count" id="demo-step-count" aria-live="polite">Step 1 of 3</p>
         <div class="demo-stage-content">
-          <h3 id="demo-title" aria-live="polite">Start: a scrambled cube</h3>
-          <p id="demo-description">The orientations and positions are mixed up. The solver has not reached either
-            checkpoint yet.</p>
+          <h3 id="demo-title" aria-live="polite">Start with a scrambled cube</h3>
+          <p id="demo-description">The pieces are in mixed positions and orientations. The solver has not reached either checkpoint yet.</p>
           <div class="cube-player-frame" id="cube-player-frame">
             <twisty-player
               id="phase-cube"
@@ -168,35 +164,35 @@
           </div>
           <button type="button" id="demo-next">Next: Phase 1</button>
         </div>
-        <p class="demo-note">This is a conceptual view of what each phase accomplishes, not a live cube solver.</p>
+        <p class="demo-note">This is a conceptual view of what each phase does. It is not a live cube solver.</p>
       </div>
 
       <h3>Phase 1: Get the pieces oriented</h3>
-      <p>The computer searches for moves that orient every corner and edge, and put the four middle-slice edges into
-        the middle slice. Pieces can still be in the wrong positions.</p>
+      <p>The computer searches for moves that orient every corner and edge. It also puts the four middle-slice edges into the middle slice.</p>
+      <p>At this point, pieces can still be in the wrong positions.</p>
 
       <h3>Phase 2: Finish the solve</h3>
-      <p>Once the cube reaches that halfway state, the computer restricts itself to moves that keep those properties:
-        turns of the top and bottom faces, plus half-turns of the other four faces. It searches those moves to put all
-        the pieces in their solved positions.</p>
+      <p>Once the cube reaches the halfway state, the computer limits itself to moves that keep that state:</p>
+      <ul>
+        <li>Turn the top and bottom faces.</li>
+        <li>Make half-turns of the front, back, left, and right faces.</li>
+      </ul>
+      <p>It then searches these moves to put every piece in its solved position.</p>
 
       <h3>How can it search so quickly?</h3>
-      <p>Before solving, the program builds lookup tables for simpler pieces of the puzzle. The tables give lower
-        bounds on how many moves those pieces still need. During the search, the computer skips paths that cannot
-        possibly finish within its current move limit, rather than exploring every sequence.</p>
+      <p>Before solving the cube, the program builds lookup tables for smaller parts of the puzzle. The tables estimate how many moves those pieces still need.</p>
+      <p>During the search, the computer skips paths that cannot finish within its current move limit. It does not have to try every possible sequence.</p>
 
-      <p><strong>Fast does not always mean optimal.</strong> The usual two-phase solver quickly finds a short solution,
-        but it does not necessarily prove that no shorter solution exists. Finding a short route and proving it is the
-        shortest route are different tasks. The famous 20-move maximum is a separate mathematical result.</p>
-      <p>Read more: <a href="https://www.speedsolving.com/wiki/index.php/Kociemba%27s_Algorithm">Kociemba’s two-phase
+      <p><strong>Fast does not always mean optimal.</strong> A usual two-phase solver quickly finds a short solution, but it does not necessarily prove that no shorter solution exists. Finding a short route and proving that it is the shortest route are two different tasks.</p>
+      <p>The famous maximum of 20 moves is a separate mathematical result.</p>
+      <p>Read more: <a href="https://www.speedsolving.com/wiki/index.php/Kociemba%27s_Algorithm">Kociemba's two-phase
         algorithm</a>.</p>
     </section>
   </main>
 
   <footer>
-    <p>Further reading: <a href="https://trivcentral.com/rubiks-cube-quintillion-combinations/">Why Rubik’s Cube Has 43
-        Quintillion Combinations Possible</a> at Triv Central. The count above presents the orientation and permutation
-      constraints separately. 3D puzzle display by <a href="https://github.com/cubing/cubing.js">cubing.js</a>
+    <p>Further reading: <a href="https://trivcentral.com/rubiks-cube-quintillion-combinations/">Why Rubik's Cube Has 43
+        Quintillion Combinations Possible</a> at Triv Central. The count above presents the orientation and permutation constraints separately. 3D puzzle display by <a href="https://github.com/cubing/cubing.js">cubing.js</a>
       (<a href="https://github.com/cubing/cubing.js/blob/main/LICENSE-MPL.md">MPL-2.0</a>).</p>
   </footer>
 

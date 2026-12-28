@@ -69,7 +69,7 @@ const demoStages = [
   {
     title: "Phase 1: the halfway checkpoint",
     description: "Every corner and edge is oriented, and all four middle-slice edges are in the middle slice. Their exact positions can still be wrong.",
-    cubeCaption: "Watch Phase 1 move the scrambled cube into the subgroup. The sequence is a fixed example, not a live solve.",
+    cubeCaption: "Watch Phase 1 move the scrambled cube into the halfway state. The sequence is a fixed example, not a live solve.",
     setupAlg: scrambleAlgorithm,
     alg: phaseOneAlgorithm,
     play: true,
@@ -214,14 +214,14 @@ const countStages = [
   },
   {
     title: "Add the edges",
-    description: "Multiply by the 12 edge positions and the valid edge orientations. This is before matching corner and edge permutation parity.",
+    description: "Multiply by the 12 edge positions and the valid edge orientations. This is before applying the parity rule.",
     formula: "8! × 3⁷ × 12! × 2¹¹",
     resultLabel: "Arrangements before parity:",
     total: 86504006548979712000n
   },
   {
     title: "Apply the parity rule",
-    description: "Only half of those corner-and-edge permutation pairs are reachable, so divide by 2.",
+    description: "Only half of the possible corner and edge combinations are reachable, so divide by 2.",
     formula: "(8! × 3⁷ × 12! × 2¹¹) ÷ 2",
     resultLabel: "Reachable configurations:",
     total: 43252003274489856000n
